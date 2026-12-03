@@ -30,7 +30,7 @@ Keep this file short: current state, live endpoints, how to verify, open items. 
 3. After deploy: `curl -s <site>/version.json` shows the new version.
 
 ## Open items (ask the owner, do not decide alone)
-- Not confirmed by the owner: is `REF_PIN` set, is `TURNSTILE_SECRET` set, is `GH_TOKEN` set (Chốt → auto build)? Check once and record here.
+- 2026-12-03 check: `GH_TOKEN` is NOT working — no `workflow_dispatch` run ever followed a Chốt; GitHub fires the */15 evening cron only about once a day (T8 Chốt 08:10, site built 14:06 only after the lead dispatched it by hand). Asked the owner to add a fine-grained token (this repo only, Actions read/write) as Script property `GH_TOKEN`. Until then: `gh api -X POST repos/mcgaaw-badminton/mcgaaw-badminton.github.io/actions/workflows/deploy.yml/dispatches -f ref=main`. `REF_PIN`, `TURNSTILE_SECRET`: still unconfirmed.
 - v1.24.0 (GOAT badges, heat arc, H2H bars) shipped without a BASEMENT line or HANDOFF note: the lead should add one line to BASEMENT §6 after looking at it.
 - Trust (deferred 2026-11-04): anyone could POST a fake Chốt; with REF_PIN set this is closed.
 - Robot ideas (live scores, profile, compare, BXH, reports, schedule, theme, offline, Turnstile, referee page) offered 2026-11-05; the owner has not picked any.
