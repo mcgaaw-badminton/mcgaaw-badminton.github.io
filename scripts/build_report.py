@@ -576,9 +576,75 @@ def poster_main(args):
     print(f"[OUTPUT] {pdf}")
 
 
+def final_main(args):
+    """Grand-final preview (owner 2026-12-15): results ticker of every match, the two finalists, head-to-head,
+    seed-by-seed comparison (heat, point diff and attack per pair), GOAT titles. Reads the built site data."""
+    rep = read(paths.CONFIG / "reports.json")
+    goat = rep["goat"]
+    raw = (paths.SITE_OUT / "data.js").read_text(encoding="utf-8")
+    S = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+    TM = {t["id"]: t for t in S["teams"]}
+    fin = next(m for m in S["matches"] if m.get("branch") == "final")
+    A, B = fin["a"]["team"], fin["b"]["team"]
+    if not (A and B):
+        sys.exit("[ERROR] the final's teams are not known yet")
+    rec = {t["team"]: t for t in S["stats"]["teams"]}
+    PL = {(p["team"], p["seed"]): p for p in S["stats"]["players"]}
+    G, R, CA, CB = "#157A4A", "#C2362B", "#1D2BD9", "#D9561C"
+    played = [m for m in S["matches"] if m.get("result")]
+    tick = ""
+    for m in played:
+        r = m["result"]; wa = r["a"] > r["b"]
+        side = lambda k, w: f'<span style="color:{G if w else R}">{e(TM[m[k]["team"]]["name"].replace("Đội ", "Đ"))}</span>'
+        tick += (f'<div class="ztk"><span class="code">{e(m["code"])}</span>{side("a", wa)}<b><i style="color:{G if wa else R}">{r["a"]}</i>–<i style="color:{R if wa else G}">{r["b"]}</i></b>{side("b", not wa)}</div>')
+    h2h = [m for m in played if {m["a"]["team"], m["b"]["team"]} == {A, B}]
+    h2h_txt = " · ".join(f'{e(m["code"])}: {e(TM[m[m["winner"]]["team"]]["name"])} thắng {max(m["result"]["a"], m["result"]["b"])}–{min(m["result"]["a"], m["result"]["b"])} (cặp {max(m["result"]["pa"], m["result"]["pb"])}–{min(m["result"]["pa"], m["result"]["pb"])})' for m in h2h) or "Chưa gặp nhau"
+    def team_box(t, c, right=False):
+        x = rec[t]
+        form = "".join(f'<span class="zfm {"zw" if f["win"] else "zl"}">{e(f["code"])}</span>' for f in x["form"])
+        return (f'<div class="zfb{" zr" if right else ""}"><b style="color:{c}">{e(TM[t]["name"])}</b><div class="zfst"><span><em>{x["w"]}–{x["l"]}</em>thắng–thua</span>'
+                f'<span><em>{x["prate"]:.0f}%</em>cặp thắng</span><span><em>{x["dpp"]:+.1f}</em>hiệu số/cặp</span></div><div class="zfms">{form}</div></div>')
+    rows = ""
+    for sd in range(1, 6):
+        pa_, pb_ = PL[(A, sd)], PL[(B, sd)]
+        def m3(p):
+            n = max(1, p["won"] + p["lost"])
+            return p["heat"], p["diff"] / n, p["atk"] / n, f'{p["won"]}–{p["lost"]}'
+        ha, da, aa, wa_ = m3(pa_); hb, db, ab, wb_ = m3(pb_)
+        tot = (ha - 20) + (hb - 20) or 1
+        rows += (f'<div class="zsr"><div class="zsp"><b>{e(pa_["name"])}</b><small>cặp {wa_} · HS {da:+.1f} · TC {aa:.1f}/cặp</small></div>'
+                 f'<div class="zsh"><span class="zhv{" zup" if ha >= hb else ""}" style="color:{CA}">{ha:.1f}°</span><div class="zhb"><i style="width:{(ha-20)/tot*100:.1f}%;background:{CA}"></i><i style="width:{(hb-20)/tot*100:.1f}%;background:{CB}"></i></div>'
+                 f'<span class="zhv{" zup" if hb >= ha else ""}" style="color:{CB}">{hb:.1f}°</span><span class="zsd">HẠT GIỐNG {sd}</span></div>'
+                 f'<div class="zsp zr"><b>{e(pb_["name"])}</b><small>cặp {wb_} · HS {db:+.1f} · TC {ab:.1f}/cặp</small></div></div>')
+    fin_names = {p["name"]: p["team"] for p in S["stats"]["players"] if p["team"] in (A, B)}
+    gl = ""
+    for c in goat["cats"]:
+        t = fin_names.get(c["name"])
+        dot = f'<i class="zgd" style="background:{CA if t == A else CB}" title="đá chung kết"></i>' if t else '<i class="zgd zoff"></i>'
+        gl += f'<div class="zgq">{dot}<span class="zgk">{e(c["title"])}</span><b>{e(c["name"])}</b><span class="zgv">{e(c["value"])}</span></div>'
+    body = (header(f'CHUNG KẾT TỔNG · {e(fin["code"])} · {e(vi_weekday(fin["date"])).upper()} · {e(fin["date"])}',
+                   f'{e(TM[A]["name"])} vs {e(TM[B]["name"])}', "Siêu tóm tắt trước giờ bóng lăn · toàn bộ chỉ số trên mcgaaw-badminton.github.io")
+            + f'<div class="ztkr"><span class="ztkh">KẾT QUẢ</span>{tick}</div>'
+            + f'<div class="zfg"><div class="col"><div class="zvsb">{team_box(A, CA)}<div class="zvx">VS<small>Đối đầu · {h2h_txt}</small></div>{team_box(B, CB, True)}</div>'
+            f'<div class="bt">SO KÈ THEO HẠT GIỐNG · NHIỆT ĐỘ PHONG ĐỘ</div><div class="zsrs">{rows}</div>'
+            f'<p class="zfn2">HS = hiệu số mỗi cặp · TC = điểm tấn công mỗi cặp · nhiệt độ: thắng thua và hiệu số gần đây (20°–45°)</p></div>'
+            f'<div class="col"><div class="bt">GOAT · TÍNH ĐẾN {e(goat["asof"][:5])}</div><div class="zgqs">{gl}</div>'
+            f'<p class="zfn2"><i class="zgd" style="background:{CA}"></i>{e(TM[A]["name"])} &nbsp;<i class="zgd" style="background:{CB}"></i>{e(TM[B]["name"])} · người giữ danh hiệu đá chung kết</p>'
+            f'<div class="zkick"><b>{e(vi_weekday(fin["date"]))} · {e(fin["date"])}</b>Mời cả giải đến cổ vũ trận cuối mùa</div></div></div>')
+    stem = "Chung_ket_" + fin["date"].replace("/", "-")
+    pdf, png, page_html = paths.OUTPUT / f"{stem}.pdf", paths.OUTPUT / f"{stem}.png", paths.BUILD / f"{stem}.html"
+    css = [(paths.ASSETS / f).as_uri() for f in ("sheet.css", "report.css", "poster.css")]
+    paths.BUILD.mkdir(parents=True, exist_ok=True)
+    page_html.write_text(f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>{stem}</title>' + "".join(f'<link rel="stylesheet" href="{c}">' for c in css)
+                         + f'</head><body><div class="page bt-page fp">{body}{FOOTER}</div></body></html>', encoding="utf-8")
+    subprocess.run(["node", str(paths.SCRIPTS / "render_pdf.mjs"), str(page_html), str(pdf), str(png)], check=True)
+    print(f"[OUTPUT] {png}")
+    print(f"[OUTPUT] {pdf}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", nargs="?", choices=["day", "goat", "poster"], default="day", help="day = one match day (default) · goat = whole tournament · poster = one-page bulletin (latest day + GOAT)")
+    ap.add_argument("kind", nargs="?", choices=["day", "goat", "poster", "final"], default="day", help="day = one match day (default) · goat = whole tournament · poster = one-page bulletin (latest day + GOAT)")
     ap.add_argument("--closed-only", action="store_true", help="goat: only closed (Chốt) matches")
     ap.add_argument("--matches", nargs="*", default=[])
     ap.add_argument("--offline", action="store_true", help="use cached JSON in output/report/<date>/")
@@ -590,6 +656,8 @@ def main():
         return goat_main(args)
     if args.kind == "poster":
         return poster_main(args)
+    if args.kind == "final":
+        return final_main(args)
     teams_cfg, sched, pairs, codes, date, store, data, raw_all, finals, st = load(args)
     site = read(paths.SITE_JSON)
     teams = {t: {"name": f"Đội {t}", "members": mem} for t, mem in teams_cfg["teams"].items()}
