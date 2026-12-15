@@ -283,6 +283,49 @@ def overview(models, date, day, st):
             f'<div class="box"><div class="bt">NHIỆT ĐỘ VĐV ĐÃ ĐẤU · TOP 5</div>{heat}<p class="fn">Theo trận đã chốt; mũi tên so với trước trận.</p></div></div></div>{FOOTER}</section>')
 
 
+def recap_page(models, days):
+    """One-page recap of several match days (owner 2026-12-15): one column per match, pair bars and the
+    match's own highlights; result colours (winner green, loser red). No heat table."""
+    G, Rd = "#157A4A", "#C2362B"
+    cols = ""
+    for mm in models:
+        a, b = mm["A"]["name"], mm["B"]["name"]
+        wa = mm["ta"] > mm["tb"] or (mm["ta"] == mm["tb"] and mm["pa"] > mm["pb"])
+        ca, cb = (G, Rd) if wa else (Rd, G)
+        bars = ""
+        for i, p in enumerate(mm["pairs"]):
+            if not p["played"]:
+                bars += f'<div class="kb"><span class="kn">Cặp {i+1}</span><div class="kx none">vắng · không đấu</div></div>'
+                continue
+            sa, sb = p["sc"]["a"], p["sc"]["b"]
+            pa_, pb_ = (G, Rd) if sa > sb else (Rd, G)
+            bars += (f'<div class="kb"><span class="kn">Cặp {i+1}<small>{p["seeds"][0]}–{p["seeds"][1]}</small></span><div class="kx">'
+                     f'<div class="ka"><i style="width:{sa/TARGET*100:.0f}%;background:{pa_}"></i><b style="color:{pa_}">{sa}</b></div>'
+                     f'<div class="kbb"><b style="color:{pb_}">{sb}</b><i style="width:{sb/TARGET*100:.0f}%;background:{pb_}"></i></div></div></div>')
+        allp = [(i, p) for i, p in enumerate(mm["pairs"]) if p["played"]]
+        close = min(allp, key=lambda t: abs(t[1]["sc"]["a"] - t[1]["sc"]["b"]))
+        wide = max(allp, key=lambda t: abs(t[1]["sc"]["a"] - t[1]["sc"]["b"]))
+        longest = max(allp, key=lambda t: t[1]["ms"])
+        run = max(((i, p, sd) for i, p in allp for sd in "ab"), key=lambda t: t[1]["run"][t[2]])
+        atk = max(mm["players"].items(), key=lambda t: t[1][0])
+        tn = lambda sd: a if sd == "a" else b  # noqa: E731
+        scs = lambda p: f'{p["sc"]["a"]}–{p["sc"]["b"]}'  # noqa: E731
+        hl = [("Sát nút nhất", f"cặp {close[0]+1}", scs(close[1])), ("Cách biệt lớn nhất", f"cặp {wide[0]+1}", scs(wide[1])),
+              ("Chuỗi điểm dài nhất", f"cặp {run[0]+1} · {e(tn(run[2]))}", f'{run[1]["run"][run[2]]} điểm'),
+              ("Tấn công nhiều nhất", f"{e(atk[0][1])} · {e(tn(atk[0][0]))}", f"{atk[1][0]} điểm"),
+              ("Cặp đánh lâu nhất", f"cặp {longest[0]+1}", mmss(longest[1]["ms"]))]
+        hls = "".join(f'<div class="kh"><small>{t}</small><span>{d}</span><b>{v}</b></div>' for t, d, v in hl)
+        m = mm["m"]
+        cols += (f'<div class="kc"><div class="kt"><span class="code">{e(m["code"])}</span><b>{e(m["round"])}</b><span class="kd">Ngày {m["day"]} · {e(m["date"])}</span></div>'
+                 f'<div class="ks"><span class="t" style="color:{ca}">{e(a)}</span><span class="n"><b style="color:{ca}">{mm["ta"]}</b><i>–</i><b style="color:{cb}">{mm["tb"]}</b></span><span class="t r" style="color:{cb}">{e(b)}</span></div>'
+                 f'<div class="km">Cặp thắng {mm["pa"]}–{mm["pb"]} · {mm["n"]} pha bóng · {mmss(mm["ms"])} thi đấu</div>'
+                 f'<div class="kbs">{bars}</div><div class="khs">{hls}</div></div>')
+    title = "Tổng hợp " + " &amp; ".join(e(mm["m"]["code"]) for mm in models)
+    sub = " · ".join(f'{e(mm["m"]["code"])}: {e((mm["A"] if (mm["ta"] > mm["tb"]) else mm["B"])["name"])} thắng {max(mm["ta"], mm["tb"])}–{min(mm["ta"], mm["tb"])}' for mm in models)
+    return (f'<section class="page rp kcp">{header("TỔNG QUAN " + " · ".join(f"NGÀY {d[0]} · {e(d[1][:5])}" for d in days), title, sub)}'
+            f'<div class="kcs">{cols}</div>{FOOTER}</section>')
+
+
 def match_page(mm, date, day):
     a, b = mm["A"]["name"], mm["B"]["name"]
     rows = ""
@@ -540,6 +583,7 @@ def main():
     ap.add_argument("--matches", nargs="*", default=[])
     ap.add_argument("--offline", action="store_true", help="use cached JSON in output/report/<date>/")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--recap", action="store_true", help="day: one-page recap of the given matches (any dates) → output/Tong_hop_<codes>.pdf/.png; nothing published")
     ap.add_argument("--publish", action="store_true", help="copy the PDF to downloads/ and write the site summary (output/report/<date>/summary.json)")
     args = ap.parse_args()
     if args.kind == "goat":
@@ -554,6 +598,18 @@ def main():
     ms = {m["code"]: dict(m, a=r["a"]["team"] or m["a"], b=r["b"]["team"] or m["b"]) for m, r in zip(sched["matches"], resolve_matches(sched, teams_cfg, site["branches"]))}
     day = ms[codes[0]]["day"]
     models = [match_model(ms[c], teams, pairs, data[c].get("pairs") or {}, finals.get(c)) for c in codes]
+    if args.recap:
+        stem = "Tong_hop_" + "-".join(codes)
+        pdf, png, page_html = paths.OUTPUT / f"{stem}.pdf", paths.OUTPUT / f"{stem}.png", paths.BUILD / f"{stem}.html"
+        paths.BUILD.mkdir(parents=True, exist_ok=True)
+        css = [(paths.ASSETS / f).as_uri() for f in ("sheet.css", "report.css", "poster.css")]
+        days = [(ms[c]["day"], ms[c]["date"]) for c in codes]
+        page_html.write_text(f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>{stem}</title>' + "".join(f'<link rel="stylesheet" href="{c}">' for c in css)
+                             + '</head><body>' + recap_page(models, days) + '</body></html>', encoding="utf-8")
+        subprocess.run(["node", str(paths.SCRIPTS / "render_pdf.mjs"), str(page_html), str(pdf), str(png)], check=True)
+        print(f"[OUTPUT] {png}")
+        print(f"[OUTPUT] {pdf}")
+        return
     stem = "Bao_cao_" + date.replace("/", "-")
     pdf, page_html = paths.OUTPUT / f"{stem}.pdf", paths.BUILD / f"{stem}.html"
     for mm in models:
