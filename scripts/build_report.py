@@ -577,10 +577,10 @@ def poster_main(args):
 
 
 def final_main(args):
-    """Grand-final preview (owner 2026-12-15): results ticker of every match, the two finalists, head-to-head,
-    seed-by-seed comparison (heat, point diff and attack per pair), GOAT titles. Reads the built site data."""
-    rep = read(paths.CONFIG / "reports.json")
-    goat = rep["goat"]
+    """Grand-final preview (owner 2026-12-15, v2): a big date/match hero on top, then the two finalists side by
+    side (mirrored team bars, head-to-head, path to the final) and a seed-by-seed duel with GOAT badges.
+    Reads the built site data (run build_site.py first) and config/reports.json (goat)."""
+    goat = read(paths.CONFIG / "reports.json")["goat"]
     raw = (paths.SITE_OUT / "data.js").read_text(encoding="utf-8")
     S = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
     TM = {t["id"]: t for t in S["teams"]}
@@ -590,20 +590,32 @@ def final_main(args):
         sys.exit("[ERROR] the final's teams are not known yet")
     rec = {t["team"]: t for t in S["stats"]["teams"]}
     PL = {(p["team"], p["seed"]): p for p in S["stats"]["players"]}
-    G, R, CA, CB = "#157A4A", "#C2362B", "#1D2BD9", "#D9561C"
+    CA, CB = "#1D2BD9", "#D9561C"
+    na, nb = TM[A]["name"], TM[B]["name"]
     played = [m for m in S["matches"] if m.get("result")]
-    tick = ""
-    for m in played:
-        r = m["result"]; wa = r["a"] > r["b"]
-        side = lambda k, w: f'<span style="color:{G if w else R}">{e(TM[m[k]["team"]]["name"].replace("Đội ", "Đ"))}</span>'
-        tick += (f'<div class="ztk"><span class="code">{e(m["code"])}</span>{side("a", wa)}<b><i style="color:{G if wa else R}">{r["a"]}</i>–<i style="color:{R if wa else G}">{r["b"]}</i></b>{side("b", not wa)}</div>')
     h2h = [m for m in played if {m["a"]["team"], m["b"]["team"]} == {A, B}]
-    h2h_txt = " · ".join(f'{e(m["code"])}: {e(TM[m[m["winner"]]["team"]]["name"])} thắng {max(m["result"]["a"], m["result"]["b"])}–{min(m["result"]["a"], m["result"]["b"])} (cặp {max(m["result"]["pa"], m["result"]["pb"])}–{min(m["result"]["pa"], m["result"]["pb"])})' for m in h2h) or "Chưa gặp nhau"
-    def team_box(t, c, right=False):
-        x = rec[t]
-        form = "".join(f'<span class="zfm {"zw" if f["win"] else "zl"}">{e(f["code"])}</span>' for f in x["form"])
-        return (f'<div class="zfb{" zr" if right else ""}"><b style="color:{c}">{e(TM[t]["name"])}</b><div class="zfst"><span><em>{x["w"]}–{x["l"]}</em>thắng–thua</span>'
-                f'<span><em>{x["prate"]:.0f}%</em>cặp thắng</span><span><em>{x["dpp"]:+.1f}</em>hiệu số/cặp</span></div><div class="zfms">{form}</div></div>')
+    h2h_txt = " · ".join(f'{e(m["code"])}: <b>{e(TM[m[m["winner"]]["team"]]["name"])}</b> thắng {max(m["result"]["a"], m["result"]["b"])}–{min(m["result"]["a"], m["result"]["b"])} · cặp {max(m["result"]["pa"], m["result"]["pb"])}–{min(m["result"]["pa"], m["result"]["pb"])}' for m in h2h) or "Hai đội chưa gặp nhau"
+    # team duel: mirrored bars, the better side bold (lower is better for "thủng lưới")
+    def tv(t):
+        x = rec[t]; pp = max(1, x["pp"]); n = max(1, x["w"] + x["l"])
+        # (value to compare, text shown, higher is better)
+        return {"Thắng trận": (x["w"] / n, f'{x["w"]}–{x["l"]}', True), "Cặp thắng": (x["prate"], f'{x["prate"]:.0f}%', True),
+                "Hiệu số / cặp": (x["dpp"], f'{x["dpp"]:+.1f}', True), "Điểm ghi / cặp": (x["pf"] / pp, f'{x["pf"] / pp:.1f}', True),
+                "Thủng lưới / cặp": (x["pa"] / pp, f'{x["pa"] / pp:.1f}', False)}
+    va, vb = tv(A), tv(B)
+    tb = ""
+    for k in va:
+        a_, b_, hi = va[k][0], vb[k][0], va[k][2]
+        if k == "Hiệu số / cặp":  # can be negative: shift so both are positive
+            lo = min(a_, b_) - 2; a_, b_ = a_ - lo, b_ - lo
+        sa_ = a_ / ((a_ + b_) or 1) if hi else b_ / ((a_ + b_) or 1)
+        better_a = (va[k][0] >= vb[k][0]) == hi
+        tb += (f'<div class="xr"><b class="{"xu" if better_a else ""}" style="color:{CA}">{va[k][1]}</b><span class="xk">{k}</span><b class="{"" if better_a else "xu"}" style="color:{CB}">{vb[k][1]}</b>'
+               f'<div class="xb"><i style="width:{sa_*100:.1f}%;background:{CA}"></i><i style="width:{(1-sa_)*100:.1f}%;background:{CB}"></i></div></div>')
+    path = lambda t: "".join(f'<span class="xf {"xw" if f["win"] else "xl"}">{e(f["code"])}</span>' for f in rec[t]["form"])
+    badges = {}
+    for c in goat["cats"]:
+        badges.setdefault(c["name"], []).append(c["title"].replace(" mỗi cặp", "").replace(" (nhiệt độ)", ""))
     rows = ""
     for sd in range(1, 6):
         pa_, pb_ = PL[(A, sd)], PL[(B, sd)]
@@ -612,31 +624,28 @@ def final_main(args):
             return p["heat"], p["diff"] / n, p["atk"] / n, f'{p["won"]}–{p["lost"]}'
         ha, da, aa, wa_ = m3(pa_); hb, db, ab, wb_ = m3(pb_)
         tot = (ha - 20) + (hb - 20) or 1
-        rows += (f'<div class="zsr"><div class="zsp"><b>{e(pa_["name"])}</b><small>cặp {wa_} · HS {da:+.1f} · TC {aa:.1f}/cặp</small></div>'
-                 f'<div class="zsh"><span class="zhv{" zup" if ha >= hb else ""}" style="color:{CA}">{ha:.1f}°</span><div class="zhb"><i style="width:{(ha-20)/tot*100:.1f}%;background:{CA}"></i><i style="width:{(hb-20)/tot*100:.1f}%;background:{CB}"></i></div>'
-                 f'<span class="zhv{" zup" if hb >= ha else ""}" style="color:{CB}">{hb:.1f}°</span><span class="zsd">HẠT GIỐNG {sd}</span></div>'
-                 f'<div class="zsp zr"><b>{e(pb_["name"])}</b><small>cặp {wb_} · HS {db:+.1f} · TC {ab:.1f}/cặp</small></div></div>')
-    fin_names = {p["name"]: p["team"] for p in S["stats"]["players"] if p["team"] in (A, B)}
-    gl = ""
-    for c in goat["cats"]:
-        t = fin_names.get(c["name"])
-        dot = f'<i class="zgd" style="background:{CA if t == A else CB}" title="đá chung kết"></i>' if t else '<i class="zgd zoff"></i>'
-        gl += f'<div class="zgq">{dot}<span class="zgk">{e(c["title"])}</span><b>{e(c["name"])}</b><span class="zgv">{e(c["value"])}</span></div>'
-    body = (header(f'CHUNG KẾT TỔNG · {e(fin["code"])} · {e(vi_weekday(fin["date"])).upper()} · {e(fin["date"])}',
-                   f'{e(TM[A]["name"])} vs {e(TM[B]["name"])}', "Siêu tóm tắt trước giờ bóng lăn · toàn bộ chỉ số trên mcgaaw-badminton.github.io")
-            + f'<div class="ztkr"><span class="ztkh">KẾT QUẢ</span>{tick}</div>'
-            + f'<div class="zfg"><div class="col"><div class="zvsb">{team_box(A, CA)}<div class="zvx">VS<small>Đối đầu · {h2h_txt}</small></div>{team_box(B, CB, True)}</div>'
-            f'<div class="bt">SO KÈ THEO HẠT GIỐNG · NHIỆT ĐỘ PHONG ĐỘ</div><div class="zsrs">{rows}</div>'
-            f'<p class="zfn2">HS = hiệu số mỗi cặp · TC = điểm tấn công mỗi cặp · nhiệt độ: thắng thua và hiệu số gần đây (20°–45°)</p></div>'
-            f'<div class="col"><div class="bt">GOAT · TÍNH ĐẾN {e(goat["asof"][:5])}</div><div class="zgqs">{gl}</div>'
-            f'<p class="zfn2"><i class="zgd" style="background:{CA}"></i>{e(TM[A]["name"])} &nbsp;<i class="zgd" style="background:{CB}"></i>{e(TM[B]["name"])} · người giữ danh hiệu đá chung kết</p>'
-            f'<div class="zkick"><b>{e(vi_weekday(fin["date"]))} · {e(fin["date"])}</b>Mời cả giải đến cổ vũ trận cuối mùa</div></div></div>')
+        bdg = lambda n: "".join(f'<span class="xg">★ {e(t)}</span>' for t in badges.get(n, []))
+        rows += (f'<div class="xs"><div class="xp"><b>{e(pa_["name"])}</b><small>cặp {wa_} · HS {da:+.1f} · TC {aa:.1f}</small><div class="xgs">{bdg(pa_["name"])}</div></div>'
+                 f'<div class="xh"><span class="xv{" xu" if ha >= hb else ""}" style="color:{CA}">{ha:.1f}°</span><span class="xn">{sd}</span><span class="xv{" xu" if hb >= ha else ""}" style="color:{CB}">{hb:.1f}°</span>'
+                 f'<div class="xb"><i style="width:{(ha-20)/tot*100:.1f}%;background:{CA}"></i><i style="width:{(hb-20)/tot*100:.1f}%;background:{CB}"></i></div></div>'
+                 f'<div class="xp xrt"><b>{e(pb_["name"])}</b><small>cặp {wb_} · HS {db:+.1f} · TC {ab:.1f}</small><div class="xgs">{bdg(pb_["name"])}</div></div></div>')
+    hero = (f'<div class="xhero"><div class="xwm">{SHUTTLE.format(c="#FFFFFF", w=0.5)}</div><img class="xlogo" src="{paths.LOGO.as_uri()}" alt="MCGAAW">'
+            f'<div class="xey">CHUNG KẾT TỔNG · MCGAAW BADMINTON CUP 2026</div>'
+            f'<div class="xdate">{e(vi_weekday(fin["date"])).upper()} · {e(fin["date"])}</div>'
+            f'<div class="xvs"><span style="color:#8FA0FF">{e(na)}</span><i>VS</i><span style="color:#FF9A66">{e(nb)}</span></div>'
+            f'<div class="xcta">Trận cuối mùa · mời cả giải đến cổ vũ</div></div>')
+    body = (hero + f'<div class="xg2"><div class="xcol"><div class="bt">HAI ĐỘI · CHỈ SỐ CẢ GIẢI</div><div class="xcard">'
+            f'<div class="xtn"><b style="color:{CA}">{e(na)}</b><b style="color:{CB}">{e(nb)}</b></div>{tb}'
+            f'<div class="xpath"><div>{path(A)}</div><span>đường vào chung kết</span><div>{path(B)}</div></div>'
+            f'<div class="xh2h">Đối đầu · {h2h_txt}</div></div></div>'
+            f'<div class="xcol"><div class="bt">SO KÈ HẠT GIỐNG · NHIỆT ĐỘ PHONG ĐỘ · ★ = GOAT</div><div class="xss">{rows}</div>'
+            f'<p class="xfn">HS = hiệu số mỗi cặp · TC = điểm tấn công mỗi cặp · chi tiết trên mcgaaw-badminton.github.io</p></div></div>')
     stem = "Chung_ket_" + fin["date"].replace("/", "-")
     pdf, png, page_html = paths.OUTPUT / f"{stem}.pdf", paths.OUTPUT / f"{stem}.png", paths.BUILD / f"{stem}.html"
     css = [(paths.ASSETS / f).as_uri() for f in ("sheet.css", "report.css", "poster.css")]
     paths.BUILD.mkdir(parents=True, exist_ok=True)
     page_html.write_text(f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>{stem}</title>' + "".join(f'<link rel="stylesheet" href="{c}">' for c in css)
-                         + f'</head><body><div class="page bt-page fp">{body}{FOOTER}</div></body></html>', encoding="utf-8")
+                         + f'</head><body><div class="page bt-page xpg">{body}{FOOTER}</div></body></html>', encoding="utf-8")
     subprocess.run(["node", str(paths.SCRIPTS / "render_pdf.mjs"), str(page_html), str(pdf), str(png)], check=True)
     print(f"[OUTPUT] {png}")
     print(f"[OUTPUT] {pdf}")

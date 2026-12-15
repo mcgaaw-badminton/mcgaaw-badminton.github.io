@@ -14,7 +14,7 @@ Keep this file short: current state, live endpoints, how to verify, open items. 
 - Next: 16/12 T10 CK tổng Đội 2 (3–0) – Đội 4 (4–1). Schedule has a single T10 (no reset match) — confirm with the owner before building one.
 - v1.25.1 (2026-11-11): the referee page reads the server Chốt list, so T1/T2 show as closed on every phone and leave "Ngày trước".
 - Gallery: album `01-doi-1-va-doi-2` (4 team photos from the owner, 2026-11-11; Đội 1 pink shirts, Đội 2 red KAIZEN shirts) after the champions album.
-- Grand-final preview image: `python scripts/build_site.py` then `python scripts/build_report.py final` → output/Chung_ket_<date>.pdf + .png (results ticker, finalists, head-to-head, seed-by-seed heat, GOAT).
+- Grand-final preview image: `python scripts/build_site.py` then `python scripts/build_report.py final` → output/Chung_ket_<date>.pdf + .png (big date + match hero, team duel bars, path, head-to-head, seed duel with GOAT badges).
 - Multi-day recap image (no heat table): `python scripts/build_report.py --matches T8 T9 --recap` → output/Tong_hop_<codes>.pdf + .png.
 - Bulletin for chat groups: `python scripts/build_site.py` then `python scripts/build_report.py poster` (after the day + goat reports are in config/reports.json) → output/Ban_tin_<date>.pdf + .png.
 - Reports published for 02/12 (T8), 09/12 (T9), GOAT to 09/12 and bulletin 09/12 with the grand-final card — v1.29.3. Before: 25/11 (day: T7) and GOAT to 25/11 + bulletin — v1.29.2. Before: 18/11 (T5, T6) — v1.29.1. Earlier: 11/11 (day: T3, T4) and GOAT to 11/11 (per-pair titles) — v1.26.1. Earlier: reports for 04/11 (day + GOAT) in `downloads/` and `config/reports.json`.
