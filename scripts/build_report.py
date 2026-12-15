@@ -461,6 +461,12 @@ def goat_main(args):
         print(f"[PUBLISH] {paths.DOWNLOADS_IN / pdf.name} · summary {store / 'summary.json'} (copy it into config/reports.json \"goat\")")
     print(f"[OUTPUT] {pdf}")
 
+def vi_weekday(ddmmyyyy):
+    import datetime
+    d = datetime.datetime.strptime(ddmmyyyy, "%d/%m/%Y").weekday()
+    return "Chủ nhật" if d == 6 else f"Thứ {d + 2}"
+
+
 def poster_main(args):
     """One A4-landscape bulletin to send around: latest match day (results, pair scores, highlights), GOAT titles,
     team table and the next match. Reads config/reports.json (run the day + goat reports first) and the built
@@ -504,11 +510,20 @@ def poster_main(args):
         f'<div class="br"><span class="bp">{t["pos"]}</span><b>{e(TM[t["team"]]["name"])}</b><span>{t["w"]}–{t["l"]}</span><span>{t["prate"]:.0f}%</span>'
         f'<span class="st {stt.get(t["status"], ("", ""))[1]}">{stt.get(t["status"], ("", ""))[0]}</span></div>' for t in S["stats"]["teams"])
     nx = "".join(f'<div class="nx"><span class="code">{e(m["code"])}</span><b>{e(m["date"][:5])}</b><span>{e(nm(m["a"]))} – {e(nm(m["b"]))}</span><small>{e(m["round"])}</small></div>' for m in nxt)
+    nx_title = "TRẬN TIẾP THEO"
+    fin = nxt[0] if nxt and nxt[0].get("branch") == "final" and nxt[0]["a"].get("team") and nxt[0]["b"].get("team") else None
+    if fin:  # only the grand final is left: a big gold announcement card instead of the list
+        rec = {t["team"]: t for t in S["stats"]["teams"]}
+        side = lambda k: (f'<div class="fs"><b>{e(nm(fin[k]))}</b><small>{rec[fin[k]["team"]]["w"]} thắng – {rec[fin[k]["team"]]["l"]} thua'
+                          + (' · chưa thua trận nào' if rec[fin[k]["team"]]["l"] == 0 else ' · đi lên từ nhánh thua') + '</small></div>')
+        nx_title = "CHUNG KẾT TỔNG"
+        nx = (f'<div class="fin"><div class="fe"><span class="code">{e(fin["code"])}</span>{e(vi_weekday(fin["date"]))} · {e(fin["date"])}</div>'
+              f'<div class="fv">{side("a")}<span class="fx">VS</span>{side("b")}</div><div class="fc">Mời cả giải đến cổ vũ trận cuối mùa · theo dõi trên <b>mcgaaw-badminton.github.io</b></div></div>')
     body = (header(e(day["eyebrow"].replace("Báo cáo", "Bản tin")).upper(), "Kết quả &amp; GOAT", e(day["sub"].rstrip(".")))
             + f'<div class="bt-grid"><div class="col"><div class="bt">KẾT QUẢ NGÀY {e(day["date"][:5])}</div>{cards}<div class="hls">{hl}</div>'
             f'<div class="bt">BXH ĐỘI</div><div class="bxt"><div class="bh"><span>#</span><span>Đội</span><span>Thắng–thua</span><span>Cặp thắng</span><span></span></div>{bx}</div></div>'
             f'<div class="col"><div class="bt">GOAT · TÍNH ĐẾN {e(goat["asof"][:5])}</div><div class="gl">{gl}</div>'
-            f'<div class="bt">TRẬN TIẾP THEO</div><div class="nxs">{nx}</div><div class="web">Kết quả từng cặp, BXH vận động viên, sơ đồ thi đấu<b>mcgaaw-badminton.github.io</b></div></div></div>')
+            f'<div class="bt">{nx_title}</div><div class="nxs{" one" if fin else ""}">{nx}</div>' + ("" if fin else '<div class="web">Kết quả từng cặp, BXH vận động viên, sơ đồ thi đấu<b>mcgaaw-badminton.github.io</b></div>') + '</div></div>')
     css = [(paths.ASSETS / f).as_uri() for f in ("sheet.css", "report.css", "poster.css")]
     paths.BUILD.mkdir(parents=True, exist_ok=True)
     page_html.write_text(f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>{stem}</title>'

@@ -2,6 +2,52 @@
  "_note": "Match-day reports shown on the site: the newest one becomes the first hero slide; its PDF must be in downloads/. Generate with: python scripts/build_report.py --publish, then copy output/report/<date>/summary.json here. \"goat\": the latest GOAT summary (python scripts/build_report.py goat --publish, then copy output/report/goat/summary.json here).",
  "reports": [
   {
+   "date": "09/12/2026",
+   "day": 6,
+   "file": "Bao_cao_09-12-2026.pdf",
+   "label": "Báo cáo ngày 6 · 09/12/2026",
+   "eyebrow": "Báo cáo ngày 6 · Thứ 4 · 09/12/2026",
+   "title": "Đội 4 thắng 138–123",
+   "sub": "T9: Đội 4 thắng Đội 5 138–123.",
+   "stats": [
+    {
+     "v": "138–123",
+     "k": "T9 · Đội 4 thắng 3–2 cặp"
+    },
+    {
+     "v": "11 điểm",
+     "k": "Chuỗi dài nhất · Đội 4"
+    },
+    {
+     "v": "28–31",
+     "k": "Sát nút nhất · T9 · cặp 2"
+    }
+   ]
+  },
+  {
+   "date": "02/12/2026",
+   "day": 5,
+   "file": "Bao_cao_02-12-2026.pdf",
+   "label": "Báo cáo ngày 5 · 02/12/2026",
+   "eyebrow": "Báo cáo ngày 5 · Thứ 4 · 02/12/2026",
+   "title": "Đội 4 thắng 145–121",
+   "sub": "T8: Đội 4 thắng Đội 1 145–121.",
+   "stats": [
+    {
+     "v": "145–121",
+     "k": "T8 · Đội 4 thắng 3–2 cặp"
+    },
+    {
+     "v": "7 điểm",
+     "k": "Chuỗi dài nhất · Đội 4"
+    },
+    {
+     "v": "28–31",
+     "k": "Sát nút nhất · T8 · cặp 2"
+    }
+   ]
+  },
+  {
    "date": "25/11/2026",
    "day": 4,
    "file": "Bao_cao_25-11-2026.pdf",
@@ -107,10 +153,10 @@
   }
  ],
  "goat": {
-  "asof": "25/11/2026",
-  "file": "Bao_cao_GOAT_25-11-2026.pdf",
-  "label": "Báo cáo GOAT · tính đến 25/11/2026",
-  "scope": "7 lượt trận (T1, T2, T3, T4, T5, T6, T7) · 32 cặp · 30/30 VĐV đã ra sân · tính mọi cặp đã đấu xong (gồm cả trận chưa chốt)",
+  "asof": "09/12/2026",
+  "file": "Bao_cao_GOAT_09-12-2026.pdf",
+  "label": "Báo cáo GOAT · tính đến 09/12/2026",
+  "scope": "9 lượt trận (T1, T2, T3, T4, T5, T6, T7, T8, T9) · 42 cặp · 30/30 VĐV đã ra sân · tính mọi cặp đã đấu xong (gồm cả trận chưa chốt)",
   "cats": [
    {
     "title": "Hiệu số mỗi cặp",
@@ -127,9 +173,9 @@
       "2-1"
      ],
      [
-      "Nguyễn Thái Thịnh",
-      "+7.0/cặp",
-      "5-2"
+      "Nguyễn Văn Hùng",
+      "+7.8/cặp",
+      "4-4"
      ]
     ],
     "min": 1
@@ -149,31 +195,31 @@
       "3-1"
      ],
      [
-      "Nguyễn Duy Hiệu",
-      "17.0/cặp",
-      "1-2"
+      "Phạm Quốc Nhật",
+      "15.2/cặp",
+      "4-2"
      ]
     ],
     "min": 1
    },
    {
     "title": "Hỗ trợ mỗi cặp",
-    "value": "16.8/cặp",
-    "id": "2-2",
-    "name": "Trần Võ Toàn Phát",
-    "tag": "Đội 2 · seed 2 · 3 trận · 6 cặp",
+    "value": "18.0/cặp",
+    "id": "4-5",
+    "name": "Đỗ Sơn Tây",
+    "tag": "Đội 4 · seed 5 · 5 trận · 10 cặp",
     "tie": [],
     "tie_ids": [],
     "rest": [
      [
+      "Trần Võ Toàn Phát",
+      "16.8/cặp",
+      "2-2"
+     ],
+     [
       "Lữ Thị Trang",
       "16.7/cặp",
       "2-3"
-     ],
-     [
-      "Nguyễn Thị Diệp Sương",
-      "16.5/cặp",
-      "2-5"
      ]
     ],
     "min": 1
@@ -198,7 +244,7 @@
      ],
      [
       "Nguyễn Duy Hiệu",
-      "62%",
+      "63%",
       "1-2"
      ]
     ],
@@ -219,9 +265,9 @@
       "2-1"
      ],
      [
-      "Nguyễn Thị Diệp Sương",
-      "3 cặp liền",
-      "2-5"
+      "Nguyễn Văn Hùng",
+      "4 cặp liền",
+      "4-4"
      ]
     ],
     "min": 1
@@ -241,9 +287,9 @@
       "2-1"
      ],
      [
-      "Nguyễn Thị Diệp Sương",
-      "22.2/cặp",
-      "2-5"
+      "Nguyễn Văn Hùng",
+      "21.6/cặp",
+      "4-4"
      ]
     ],
     "min": 1
@@ -253,23 +299,27 @@
     "value": "11 điểm",
     "id": "4-3",
     "name": "Nguyễn Văn Anh Tiến",
-    "tag": "Đội 4 · seed 3 · 3 trận · 6 cặp",
+    "tag": "Đội 4 · seed 3 · 5 trận · 10 cặp",
     "tie": [
-     "Phạm Công Quân"
+     "Đỗ Sơn Tây",
+     "Phạm Công Quân",
+     "Nguyễn Văn Hùng"
     ],
     "tie_ids": [
-     "4-1"
+     "4-5",
+     "4-1",
+     "4-4"
     ],
     "rest": [
+     [
+      "Đỗ Sơn Tây",
+      "11 điểm",
+      "4-5"
+     ],
      [
       "Phạm Công Quân",
       "11 điểm",
       "4-1"
-     ],
-     [
-      "Lữ Thị Trang",
-      "10 điểm",
-      "2-3"
      ]
     ],
     "min": 1
@@ -289,9 +339,9 @@
       "2-3"
      ],
      [
-      "Nguyễn Thái Thịnh",
-      "39.8°",
-      "5-2"
+      "Nguyễn Văn Hùng",
+      "38.5°",
+      "4-4"
      ]
     ],
     "min": 1
@@ -299,15 +349,15 @@
   ],
   "players": {
    "1-1": {
-    "n": 2,
-    "pairs": 4,
-    "won": 2,
-    "pf": 88,
-    "pa": 111,
-    "diff": -23,
-    "atk": 38,
-    "sup": 50,
-    "eff": 43,
+    "n": 3,
+    "pairs": 6,
+    "won": 3,
+    "pf": 138,
+    "pa": 166,
+    "diff": -28,
+    "atk": 62,
+    "sup": 76,
+    "eff": 45,
     "rate": 50,
     "run": 7,
     "log": [
@@ -366,20 +416,48 @@
       "sup": 14,
       "run": 4,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 1,
+      "mate": "Hiệu",
+      "opp": "Quân · Nhật",
+      "s": [
+       19,
+       31
+      ],
+      "atk": 4,
+      "sup": 15,
+      "run": 3,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 4,
+      "mate": "Minh",
+      "opp": "Quân · Tiến",
+      "s": [
+       31,
+       24
+      ],
+      "atk": 20,
+      "sup": 11,
+      "run": 4,
+      "closed": true
      }
     ]
    },
    "1-2": {
-    "n": 2,
-    "pairs": 4,
+    "n": 3,
+    "pairs": 6,
     "won": 2,
-    "pf": 110,
-    "pa": 114,
-    "diff": -4,
-    "atk": 68,
-    "sup": 42,
-    "eff": 62,
-    "rate": 50,
+    "pf": 144,
+    "pa": 176,
+    "diff": -32,
+    "atk": 91,
+    "sup": 53,
+    "eff": 63,
+    "rate": 33,
     "run": 7,
     "log": [
      {
@@ -437,20 +515,48 @@
       "sup": 14,
       "run": 6,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 1,
+      "mate": "Tri",
+      "opp": "Quân · Nhật",
+      "s": [
+       19,
+       31
+      ],
+      "atk": 15,
+      "sup": 4,
+      "run": 3,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 3,
+      "mate": "Tiễn",
+      "opp": "Nhật · Hùng",
+      "s": [
+       15,
+       31
+      ],
+      "atk": 8,
+      "sup": 7,
+      "run": 2,
+      "closed": true
      }
     ]
    },
    "1-3": {
-    "n": 2,
-    "pairs": 4,
-    "won": 2,
-    "pf": 82,
-    "pa": 109,
-    "diff": -27,
-    "atk": 40,
-    "sup": 42,
-    "eff": 49,
-    "rate": 50,
+    "n": 3,
+    "pairs": 6,
+    "won": 4,
+    "pf": 144,
+    "pa": 161,
+    "diff": -17,
+    "atk": 72,
+    "sup": 72,
+    "eff": 50,
+    "rate": 67,
     "run": 9,
     "log": [
      {
@@ -508,20 +614,48 @@
       "sup": 17,
       "run": 4,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 2,
+      "mate": "Vấn",
+      "opp": "Tiến · Tây",
+      "s": [
+       31,
+       28
+      ],
+      "atk": 21,
+      "sup": 10,
+      "run": 4,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 4,
+      "mate": "Tri",
+      "opp": "Quân · Tiến",
+      "s": [
+       31,
+       24
+      ],
+      "atk": 11,
+      "sup": 20,
+      "run": 4,
+      "closed": true
      }
     ]
    },
    "1-4": {
-    "n": 2,
-    "pairs": 4,
+    "n": 3,
+    "pairs": 6,
     "won": 2,
-    "pf": 110,
-    "pa": 107,
-    "diff": 3,
-    "atk": 47,
-    "sup": 63,
+    "pf": 150,
+    "pa": 169,
+    "diff": -19,
+    "atk": 64,
+    "sup": 86,
     "eff": 43,
-    "rate": 50,
+    "rate": 33,
     "run": 6,
     "log": [
      {
@@ -579,19 +713,47 @@
       "sup": 19,
       "run": 6,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 3,
+      "mate": "Hiệu",
+      "opp": "Nhật · Hùng",
+      "s": [
+       15,
+       31
+      ],
+      "atk": 7,
+      "sup": 8,
+      "run": 2,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 5,
+      "mate": "Vấn",
+      "opp": "Hùng · Tây",
+      "s": [
+       25,
+       31
+      ],
+      "atk": 10,
+      "sup": 15,
+      "run": 4,
+      "closed": true
      }
     ]
    },
    "1-5": {
-    "n": 2,
-    "pairs": 4,
-    "won": 2,
-    "pf": 96,
-    "pa": 101,
-    "diff": -5,
-    "atk": 50,
-    "sup": 46,
-    "eff": 52,
+    "n": 3,
+    "pairs": 6,
+    "won": 3,
+    "pf": 152,
+    "pa": 160,
+    "diff": -8,
+    "atk": 75,
+    "sup": 77,
+    "eff": 49,
     "rate": 50,
     "run": 9,
     "log": [
@@ -649,6 +811,34 @@
       "atk": 19,
       "sup": 12,
       "run": 6,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 2,
+      "mate": "Minh",
+      "opp": "Tiến · Tây",
+      "s": [
+       31,
+       28
+      ],
+      "atk": 10,
+      "sup": 21,
+      "run": 4,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 5,
+      "mate": "Tiễn",
+      "opp": "Hùng · Tây",
+      "s": [
+       25,
+       31
+      ],
+      "atk": 15,
+      "sup": 10,
+      "run": 4,
       "closed": true
      }
     ]
@@ -1448,16 +1638,16 @@
     ]
    },
    "4-1": {
-    "n": 3,
-    "pairs": 5,
-    "won": 2,
-    "pf": 122,
-    "pa": 128,
-    "diff": -6,
-    "atk": 72,
-    "sup": 50,
-    "eff": 59,
-    "rate": 40,
+    "n": 5,
+    "pairs": 9,
+    "won": 3,
+    "pf": 222,
+    "pa": 240,
+    "diff": -18,
+    "atk": 123,
+    "sup": 99,
+    "eff": 55,
+    "rate": 33,
     "run": 11,
     "log": [
      {
@@ -1529,21 +1719,77 @@
       "sup": 10,
       "run": 11,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 1,
+      "mate": "Nhật",
+      "opp": "Tri · Hiệu",
+      "s": [
+       31,
+       19
+      ],
+      "atk": 15,
+      "sup": 16,
+      "run": 6,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 4,
+      "mate": "Tiến",
+      "opp": "Tri · Minh",
+      "s": [
+       24,
+       31
+      ],
+      "atk": 7,
+      "sup": 17,
+      "run": 5,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 1,
+      "mate": "Nhật",
+      "opp": "Lam · Thịnh",
+      "s": [
+       19,
+       31
+      ],
+      "atk": 14,
+      "sup": 5,
+      "run": 3,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 4,
+      "mate": "Tiến",
+      "opp": "Lam · Khang",
+      "s": [
+       26,
+       31
+      ],
+      "atk": 15,
+      "sup": 11,
+      "run": 3,
+      "closed": true
      }
     ]
    },
    "4-2": {
-    "n": 2,
-    "pairs": 4,
-    "won": 2,
-    "pf": 104,
-    "pa": 102,
-    "diff": 2,
-    "atk": 59,
-    "sup": 45,
-    "eff": 57,
-    "rate": 50,
-    "run": 5,
+    "n": 4,
+    "pairs": 8,
+    "won": 5,
+    "pf": 216,
+    "pa": 188,
+    "diff": 28,
+    "atk": 122,
+    "sup": 94,
+    "eff": 56,
+    "rate": 62,
+    "run": 6,
     "log": [
      {
       "c": "T4",
@@ -1600,20 +1846,76 @@
       "sup": 9,
       "run": 4,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 1,
+      "mate": "Quân",
+      "opp": "Tri · Hiệu",
+      "s": [
+       31,
+       19
+      ],
+      "atk": 16,
+      "sup": 15,
+      "run": 6,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 3,
+      "mate": "Hùng",
+      "opp": "Hiệu · Tiễn",
+      "s": [
+       31,
+       15
+      ],
+      "atk": 22,
+      "sup": 9,
+      "run": 4,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 1,
+      "mate": "Quân",
+      "opp": "Lam · Thịnh",
+      "s": [
+       19,
+       31
+      ],
+      "atk": 5,
+      "sup": 14,
+      "run": 3,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 3,
+      "mate": "Hùng",
+      "opp": "Thịnh · Phi",
+      "s": [
+       31,
+       21
+      ],
+      "atk": 20,
+      "sup": 11,
+      "run": 6,
+      "closed": true
      }
     ]
    },
    "4-3": {
-    "n": 3,
-    "pairs": 6,
-    "won": 3,
-    "pf": 151,
-    "pa": 157,
-    "diff": -6,
-    "atk": 81,
-    "sup": 70,
-    "eff": 54,
-    "rate": 50,
+    "n": 5,
+    "pairs": 10,
+    "won": 4,
+    "pf": 260,
+    "pa": 278,
+    "diff": -18,
+    "atk": 150,
+    "sup": 110,
+    "eff": 58,
+    "rate": 40,
     "run": 11,
     "log": [
      {
@@ -1699,21 +2001,77 @@
       "sup": 21,
       "run": 11,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 2,
+      "mate": "Tây",
+      "opp": "Minh · Vấn",
+      "s": [
+       28,
+       31
+      ],
+      "atk": 20,
+      "sup": 8,
+      "run": 5,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 4,
+      "mate": "Quân",
+      "opp": "Tri · Minh",
+      "s": [
+       24,
+       31
+      ],
+      "atk": 17,
+      "sup": 7,
+      "run": 5,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 2,
+      "mate": "Tây",
+      "opp": "Khang · Chi",
+      "s": [
+       31,
+       28
+      ],
+      "atk": 21,
+      "sup": 10,
+      "run": 9,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 4,
+      "mate": "Quân",
+      "opp": "Lam · Khang",
+      "s": [
+       26,
+       31
+      ],
+      "atk": 11,
+      "sup": 15,
+      "run": 3,
+      "closed": true
      }
     ]
    },
    "4-4": {
-    "n": 3,
-    "pairs": 5,
-    "won": 3,
-    "pf": 140,
-    "pa": 121,
-    "diff": 19,
-    "atk": 63,
-    "sup": 77,
-    "eff": 45,
-    "rate": 60,
-    "run": 6,
+    "n": 5,
+    "pairs": 9,
+    "won": 7,
+    "pf": 264,
+    "pa": 194,
+    "diff": 70,
+    "atk": 124,
+    "sup": 140,
+    "eff": 47,
+    "rate": 78,
+    "run": 11,
     "log": [
      {
       "c": "T2",
@@ -1784,21 +2142,77 @@
       "sup": 16,
       "run": 4,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 3,
+      "mate": "Nhật",
+      "opp": "Hiệu · Tiễn",
+      "s": [
+       31,
+       15
+      ],
+      "atk": 9,
+      "sup": 22,
+      "run": 4,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 5,
+      "mate": "Tây",
+      "opp": "Tiễn · Vấn",
+      "s": [
+       31,
+       25
+      ],
+      "atk": 22,
+      "sup": 9,
+      "run": 7,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 3,
+      "mate": "Nhật",
+      "opp": "Thịnh · Phi",
+      "s": [
+       31,
+       21
+      ],
+      "atk": 11,
+      "sup": 20,
+      "run": 6,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 5,
+      "mate": "Tây",
+      "opp": "Phi · Chi",
+      "s": [
+       31,
+       12
+      ],
+      "atk": 19,
+      "sup": 12,
+      "run": 11,
+      "closed": true
      }
     ]
    },
    "4-5": {
-    "n": 3,
-    "pairs": 6,
-    "won": 4,
-    "pf": 163,
-    "pa": 144,
-    "diff": 19,
-    "atk": 65,
-    "sup": 98,
-    "eff": 40,
-    "rate": 67,
-    "run": 6,
+    "n": 5,
+    "pairs": 10,
+    "won": 7,
+    "pf": 284,
+    "pa": 240,
+    "diff": 44,
+    "atk": 104,
+    "sup": 180,
+    "eff": 37,
+    "rate": 70,
+    "run": 11,
     "log": [
      {
       "c": "T2",
@@ -1883,20 +2297,76 @@
       "sup": 7,
       "run": 4,
       "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 2,
+      "mate": "Tiến",
+      "opp": "Minh · Vấn",
+      "s": [
+       28,
+       31
+      ],
+      "atk": 8,
+      "sup": 20,
+      "run": 5,
+      "closed": true
+     },
+     {
+      "c": "T8",
+      "k": 5,
+      "mate": "Hùng",
+      "opp": "Tiễn · Vấn",
+      "s": [
+       31,
+       25
+      ],
+      "atk": 9,
+      "sup": 22,
+      "run": 7,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 2,
+      "mate": "Tiến",
+      "opp": "Khang · Chi",
+      "s": [
+       31,
+       28
+      ],
+      "atk": 10,
+      "sup": 21,
+      "run": 9,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 5,
+      "mate": "Hùng",
+      "opp": "Phi · Chi",
+      "s": [
+       31,
+       12
+      ],
+      "atk": 12,
+      "sup": 19,
+      "run": 11,
+      "closed": true
      }
     ]
    },
    "5-1": {
-    "n": 2,
-    "pairs": 4,
-    "won": 2,
-    "pf": 103,
-    "pa": 95,
-    "diff": 8,
-    "atk": 54,
-    "sup": 49,
+    "n": 3,
+    "pairs": 6,
+    "won": 4,
+    "pf": 165,
+    "pa": 140,
+    "diff": 25,
+    "atk": 86,
+    "sup": 79,
     "eff": 52,
-    "rate": 50,
+    "rate": 67,
     "run": 10,
     "log": [
      {
@@ -1954,20 +2424,48 @@
       "sup": 6,
       "run": 3,
       "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 1,
+      "mate": "Thịnh",
+      "opp": "Quân · Nhật",
+      "s": [
+       31,
+       19
+      ],
+      "atk": 16,
+      "sup": 15,
+      "run": 6,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 4,
+      "mate": "Khang",
+      "opp": "Quân · Tiến",
+      "s": [
+       31,
+       26
+      ],
+      "atk": 16,
+      "sup": 15,
+      "run": 6,
+      "closed": true
      }
     ]
    },
    "5-2": {
-    "n": 2,
-    "pairs": 4,
-    "won": 3,
-    "pf": 120,
-    "pa": 92,
-    "diff": 28,
-    "atk": 62,
-    "sup": 58,
+    "n": 3,
+    "pairs": 6,
+    "won": 4,
+    "pf": 172,
+    "pa": 142,
+    "diff": 30,
+    "atk": 89,
+    "sup": 83,
     "eff": 52,
-    "rate": 75,
+    "rate": 67,
     "run": 10,
     "log": [
      {
@@ -2025,21 +2523,49 @@
       "sup": 12,
       "run": 5,
       "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 1,
+      "mate": "Lam",
+      "opp": "Quân · Nhật",
+      "s": [
+       31,
+       19
+      ],
+      "atk": 15,
+      "sup": 16,
+      "run": 6,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 3,
+      "mate": "Phi",
+      "opp": "Nhật · Hùng",
+      "s": [
+       21,
+       31
+      ],
+      "atk": 12,
+      "sup": 9,
+      "run": 3,
+      "closed": true
      }
     ]
    },
    "5-3": {
-    "n": 2,
-    "pairs": 4,
-    "won": 2,
-    "pf": 101,
-    "pa": 105,
-    "diff": -4,
-    "atk": 53,
-    "sup": 48,
-    "eff": 52,
+    "n": 3,
+    "pairs": 6,
+    "won": 3,
+    "pf": 160,
+    "pa": 162,
+    "diff": -2,
+    "atk": 88,
+    "sup": 72,
+    "eff": 55,
     "rate": 50,
-    "run": 7,
+    "run": 10,
     "log": [
      {
       "c": "T3",
@@ -2096,20 +2622,48 @@
       "sup": 8,
       "run": 3,
       "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 2,
+      "mate": "Chi",
+      "opp": "Tiến · Tây",
+      "s": [
+       28,
+       31
+      ],
+      "atk": 20,
+      "sup": 8,
+      "run": 10,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 4,
+      "mate": "Lam",
+      "opp": "Quân · Tiến",
+      "s": [
+       31,
+       26
+      ],
+      "atk": 15,
+      "sup": 16,
+      "run": 6,
+      "closed": true
      }
     ]
    },
    "5-4": {
-    "n": 1,
-    "pairs": 2,
+    "n": 2,
+    "pairs": 4,
     "won": 1,
-    "pf": 58,
-    "pa": 56,
-    "diff": 2,
-    "atk": 29,
-    "sup": 29,
-    "eff": 50,
-    "rate": 50,
+    "pf": 91,
+    "pa": 118,
+    "diff": -27,
+    "atk": 45,
+    "sup": 46,
+    "eff": 49,
+    "rate": 25,
     "run": 5,
     "log": [
      {
@@ -2139,21 +2693,49 @@
       "sup": 10,
       "run": 4,
       "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 3,
+      "mate": "Thịnh",
+      "opp": "Nhật · Hùng",
+      "s": [
+       21,
+       31
+      ],
+      "atk": 9,
+      "sup": 12,
+      "run": 3,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 5,
+      "mate": "Chi",
+      "opp": "Hùng · Tây",
+      "s": [
+       12,
+       31
+      ],
+      "atk": 7,
+      "sup": 5,
+      "run": 3,
+      "closed": true
      }
     ]
    },
    "5-5": {
-    "n": 2,
-    "pairs": 4,
+    "n": 3,
+    "pairs": 6,
     "won": 2,
-    "pf": 114,
-    "pa": 108,
-    "diff": 6,
-    "atk": 50,
-    "sup": 64,
-    "eff": 44,
-    "rate": 50,
-    "run": 7,
+    "pf": 154,
+    "pa": 170,
+    "diff": -16,
+    "atk": 63,
+    "sup": 91,
+    "eff": 41,
+    "rate": 33,
+    "run": 10,
     "log": [
      {
       "c": "T3",
@@ -2209,6 +2791,34 @@
       "atk": 10,
       "sup": 17,
       "run": 4,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 2,
+      "mate": "Khang",
+      "opp": "Tiến · Tây",
+      "s": [
+       28,
+       31
+      ],
+      "atk": 8,
+      "sup": 20,
+      "run": 10,
+      "closed": true
+     },
+     {
+      "c": "T9",
+      "k": 5,
+      "mate": "Phi",
+      "opp": "Hùng · Tây",
+      "s": [
+       12,
+       31
+      ],
+      "atk": 5,
+      "sup": 7,
+      "run": 3,
       "closed": true
      }
     ]
